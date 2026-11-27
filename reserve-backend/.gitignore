@@ -52,6 +52,3 @@ local-certs/
 
 ### SSL Certificate ###
 **/*.p12
-
-### Generated files ###
-src/**/generated

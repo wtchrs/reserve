@@ -25,7 +25,6 @@ configurations {
 
 ext {
     queryDslVersion = '5.0.0'
-    generated = 'src/main/generated'
 }
 
 repositories {
@@ -92,34 +91,4 @@ jacocoTestReport {
             ])
         }))
     }
-}
-
-// Formatter config
-
-def generatedDir = file(generated).toPath().toAbsolutePath().normalize()
-
-tasks.withType(io.spring.javaformat.gradle.tasks.Format).configureEach {
-    exclude { element ->
-        element.file.toPath().toAbsolutePath().normalize().startsWith(generatedDir)
-    }
-}
-
-tasks.withType(io.spring.javaformat.gradle.tasks.CheckFormat).configureEach {
-    exclude { element ->
-        element.file.toPath().toAbsolutePath().normalize().startsWith(generatedDir)
-    }
-}
-
-// QueryDsl config
-
-tasks.withType(JavaCompile).configureEach {
-    options.getGeneratedSourceOutputDirectory().set(file(generated))
-}
-
-sourceSets {
-    main.java.srcDirs += [generated]
-}
-
-tasks.named('clean') {
-    delete file(generated)
 }
